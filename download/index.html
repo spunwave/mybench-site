@@ -54,7 +54,7 @@
 <main id="main">
   <div class="wrap">
     <section class="page-hero" aria-labelledby="dl-title">
-      <p class="kicker"><span class="swatch" aria-hidden="true"></span><span data-release="version">0.1.0</span> · <span class="pill pill-beta">Beta</span></p>
+      <p class="kicker"><span class="swatch" aria-hidden="true"></span><span data-release="version">0.1.0-beta.4</span> · <span class="pill pill-beta">Beta</span></p>
       <h1 id="dl-title">Download mybench</h1>
       <p class="lede">Free for macOS, Windows and Linux. No NI software needed.</p>
       <div class="dl-main">
@@ -63,10 +63,10 @@
           <span data-dl-label>Choose your system below</span>
         </a>
         <span class="file" data-dl-file></span>
-        <a href="https://github.com/spunwave/mybench/releases" data-release="notes">What’s new</a>
+        <a href="https://spunwave.com/downloads/mybench-full/latest/" data-release="notes">All files</a>
       </div>
       <p class="other-os" data-other-os hidden>mybench runs on macOS, Windows and Linux. Pick your computer’s system below.</p>
-      <noscript><p class="footnote">All files are on the <a href="https://github.com/spunwave/mybench/releases/tag/v0.1.0-nightly.20261119">GitHub release page</a>.</p></noscript>
+      <noscript><p class="footnote">All files, with their SHA-256 checksums, are in <a href="https://spunwave.com/downloads/mybench-full/latest/">spunwave.com/downloads</a>.</p></noscript>
     </section>
 
     <div id="systems" class="systems-dl">
@@ -74,28 +74,35 @@
         <div class="sys-head"><h2 id="h-mac">macOS</h2><span class="you" hidden>Your system</span></div>
         <p class="sys-note">Not notarized yet: open it once, then System Settings → Privacy &amp; Security → Open&nbsp;Anyway. <a href="../install/#macos">Install steps</a></p>
         <ul class="pkgs">
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench-0.1.0-macOS-universal.dmg" data-pkg="mac"><span class="pkg-name">Disk image (.dmg)</span><span class="pkg-req">macOS 14+ · Apple Silicon &amp; Intel</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
+          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-macos-universal.dmg" data-pkg="mac"><span class="pkg-name">Disk image (.dmg)</span><span class="pkg-req">macOS 14+ · Apple Silicon &amp; Intel</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
         </ul>
       </section>
       <section class="sys" id="windows" data-os-card="win" aria-labelledby="h-win">
         <div class="sys-head"><h2 id="h-win">Windows</h2><span class="status beta">Beta</span><span class="you" hidden>Your system</span></div>
         <p class="sys-note">No Zadig, no driver setup. Works alongside NI ELVISmx: mybench borrows the myDAQ while it runs and gives it back when it closes. <a href="../install/#windows">Install steps</a></p>
         <ul class="pkgs">
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench-0.1.0-windows-x64.exe" data-pkg="win"><span class="pkg-name">Installer (.exe)</span><span class="pkg-req">Windows 10 / 11 · x64</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench-0.1.0-windows-x64.zip" data-pkg="winZip"><span class="pkg-name">Portable (.zip)</span><span class="pkg-req">No install</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
+          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-windows-x64.exe" data-pkg="win"><span class="pkg-name">Installer (.exe)</span><span class="pkg-req">Windows 10 / 11 · x64</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
         </ul>
       </section>
       <section class="sys" id="linux" data-os-card="linux" aria-labelledby="h-linux">
         <div class="sys-head"><h2 id="h-linux">Linux</h2><span class="you" hidden>Your system</span></div>
-        <p class="sys-note">The .deb and .rpm set up USB access; with the Flatpak or AppImage, add the udev rule once. <a href="../install/#linux">Install steps</a></p>
+        <p class="sys-note">Make it executable and run it. Add the udev rule once for USB access. <a href="../install/#linux">Install steps</a></p>
         <ul class="pkgs">
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench-0.1.0-nightly.20261119-linux-x86_64.flatpak" data-pkg="flatpak"><span class="pkg-name">Flatpak</span><span class="pkg-req">Any distribution</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench-0.1.0-linux-x86_64.AppImage" data-pkg="appimage"><span class="pkg-name">AppImage</span><span class="pkg-req">glibc 2.35+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench_0.1.0_amd64.deb" data-pkg="deb"><span class="pkg-name">Debian / Ubuntu (.deb)</span><span class="pkg-req">Ubuntu 25.10+, Debian 14 · Qt 6.9+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-          <li><a class="pkg" href="https://github.com/spunwave/mybench/releases/download/v0.1.0-nightly.20261119/mybench-0.1.0-1.x86_64.rpm" data-pkg="rpm"><span class="pkg-name">Fedora (.rpm)</span><span class="pkg-req">Fedora 42+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
+          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-linux-x86_64.AppImage" data-pkg="appimage"><span class="pkg-name">AppImage</span><span class="pkg-req">x86-64 · glibc 2.35+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
+          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-linux-aarch64.AppImage" data-pkg="appimageArm"><span class="pkg-name">AppImage (ARM64)</span><span class="pkg-req">ARM64 · glibc 2.38+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
         </ul>
       </section>
     </div>
+
+    <section class="components" aria-labelledby="h-comp">
+      <div class="sys-head"><h2 id="h-comp">Building from source?</h2></div>
+      <p class="sys-note">The app above already contains all of this. To build mybench or your own program on libmybench, the parts are also here on their own. Each plugin says which libmybench it needs (PLUGIN.txt). <a href="https://spunwave.com/downloads/">All files and checksums</a></p>
+      <ul class="comps">
+        <li><span class="comp-name">libmybench</span><span class="comp-desc">The open device library: shared library, headers, CMake package, lmb-tool. MPL-2.0.</span><span class="comp-links"><a href="https://spunwave.com/downloads/libmybench/latest/libmybench-macos-universal.tar.gz" data-pkg="libmybench-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/libmybench/latest/libmybench-linux-x86_64.tar.gz" data-pkg="libmybench-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/libmybench/latest/libmybench-linux-aarch64.tar.gz" data-pkg="libmybench-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/libmybench/latest/libmybench-windows-x64.tar.gz" data-pkg="libmybench-windows-x64" download>Windows</a></span></li>
+        <li><span class="comp-name">PPK2 plugin</span><span class="comp-desc">Nordic Power Profiler Kit II, with its simulator. MPL-2.0.</span><span class="comp-links"><a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-macos-universal.tar.gz" data-pkg="ppk2-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-linux-x86_64.tar.gz" data-pkg="ppk2-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-linux-aarch64.tar.gz" data-pkg="ppk2-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-windows-x64.tar.gz" data-pkg="ppk2-windows-x64" download>Windows</a></span></li>
+        <li><span class="comp-name">myDAQ plugin (mybench-ni)</span><span class="comp-desc">The NI myDAQ driver. Binary only, free of charge, under its own licence.</span><span class="comp-links"><a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-macos-universal.tar.gz" data-pkg="mybench-ni-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-linux-x86_64.tar.gz" data-pkg="mybench-ni-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-linux-aarch64.tar.gz" data-pkg="mybench-ni-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-windows-x64.tar.gz" data-pkg="mybench-ni-windows-x64" download>Windows</a></span></li>
+      </ul>
+    </section>
 
     <section class="notes" aria-label="Good to know">
       <div data-reveal><h3>No myDAQ?</h3><p>mybench opens a simulated one, with a test circuit wired to it. Every instrument works.</p></div>

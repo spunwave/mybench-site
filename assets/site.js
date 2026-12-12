@@ -40,10 +40,13 @@
   }
   var OS_NAME = { mac: "macOS", win: "Windows", linux: "Linux" };
   var os = detectOS();
+  function latest(product) {
+    return C.downloads + "/" + C.products[product] + "/latest/";
+  }
   function url(key) {
     var f = C.files && C.files[key];
-    if (!f) return C.repo + "/releases/tag/" + C.tag;
-    return C.repo + "/releases/download/" + C.tag + "/" + f.file;
+    if (!f) return latest("mybench-full");
+    return latest(f.product) + f.file;
   }
   var root = document.body.getAttribute("data-root") || "";
 
@@ -101,7 +104,7 @@
   document.querySelectorAll("[data-release]").forEach(function (el) {
     var what = el.getAttribute("data-release");
     if (what === "version") el.textContent = C.version;
-    if (what === "notes") el.href = C.repo + "/releases/tag/" + C.tag;
+    if (what === "notes") el.href = latest("mybench-full");
   });
   document.querySelectorAll("[data-repo]").forEach(function (a) {
     a.href = C.repo + (a.getAttribute("data-repo") || "");

@@ -75,19 +75,16 @@
         <li>Run the installer. If SmartScreen warns about an unknown publisher: <strong>More info → Run anyway</strong>.</li>
         <li>Plug in the myDAQ and start mybench. No Zadig, no Device Manager, no reboot.</li>
       </ol>
-      <p class="aside"><strong>Works alongside NI ELVISmx.</strong> The installer adds a small service, <strong>mybench USB access</strong>. While mybench runs it borrows the myDAQ through Windows’ own WinUSB driver; when mybench closes, the myDAQ goes back to NI’s driver, so NI MAX, ELVISmx and LabVIEW have it again. If an NI program is using the myDAQ, mybench waits for it to close, or click <strong>Use in mybench</strong>. The portable .zip has no service: <strong>Set Up myDAQ</strong> asks for administrator rights once, and the myDAQ then stays on WinUSB until you run <code>bin\mybench-usb-setup release</code> from an administrator prompt.</p>
+      <p class="aside"><strong>Works alongside NI ELVISmx.</strong> The installer adds a small service, <strong>mybench USB access</strong>. While mybench runs it borrows the myDAQ through Windows’ own WinUSB driver; when mybench closes, the myDAQ goes back to NI’s driver, so NI MAX, ELVISmx and LabVIEW have it again. If an NI program is using the myDAQ, mybench waits for it to close, or click <strong>Use in mybench</strong>.</p>
     </section>
 
     <section class="sys" id="linux" aria-labelledby="h-linux">
-      <div class="sys-head"><h2 id="h-linux">Linux</h2><span class="you">x86_64</span></div>
+      <div class="sys-head"><h2 id="h-linux">Linux</h2><span class="you">x86-64 · ARM64</span></div>
       <ol class="steps">
-        <li>Install one package:
-          <pre><code>sudo apt install ./mybench_&lt;version&gt;_amd64.deb      # Debian, Ubuntu 25.10+
-sudo dnf install ./mybench-&lt;version&gt;-1.x86_64.rpm   # Fedora 42+
-flatpak install --user mybench-&lt;version&gt;-linux-x86_64.flatpak
-chmod +x mybench-&lt;version&gt;-linux-x86_64.AppImage   # then run it</code></pre>
-          <p class="alt">The .deb and .rpm need Qt 6.9 or newer from your distribution. The Flatpak fetches the KDE runtime from Flathub if it is missing.</p></li>
-        <li>USB access. The .deb and .rpm install a udev rule for you: just re-plug the myDAQ. With the Flatpak or AppImage, add the rule once:
+        <li>Make the AppImage executable and run it (any distribution with glibc 2.35 or newer; ARM64: 2.38 or newer):
+          <pre><code>chmod +x mybench-full-linux-x86_64.AppImage    # or mybench-full-linux-aarch64.AppImage
+./mybench-full-linux-x86_64.AppImage</code></pre></li>
+        <li>USB access. An AppImage cannot install system files, so add the udev rule once:
           <pre class="wrap"><code>echo 'SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="3923", ATTR{idProduct}=="755b", MODE="0660", GROUP="plugdev", TAG+="uaccess"' \
   | sudo tee /etc/udev/rules.d/60-mybench-mydaq.rules
 sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code></pre>
