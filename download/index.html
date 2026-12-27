@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download mybench</title>
-<meta name="description" content="Download mybench for macOS, Windows or Linux. Free bench instruments for the NI myDAQ, no NI software needed.">
+<title>Download and install mybench · macOS, Windows, Linux</title>
+<meta name="description" content="Download and install mybench on macOS, Windows or Linux. Free bench instruments for the NI myDAQ, and a power profiler for the Nordic PPK2. No NI software needed.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
@@ -12,15 +12,15 @@
 <meta property="og:url" content="https://mybench.spunwave.com/download/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Download mybench">
-<meta property="og:description" content="Free bench instruments for the NI myDAQ. macOS, Windows and Linux.">
+<meta property="og:description" content="Free bench instruments for the NI myDAQ, and a power profiler for the Nordic PPK2. macOS, Windows and Linux.">
 <meta property="og:site_name" content="mybench">
 <meta property="og:image" content="https://mybench.spunwave.com/assets/img/app-og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="mybench: bench instruments for the NI myDAQ">
+<meta property="og:image:alt" content="mybench: bench instruments for the NI myDAQ and the Nordic PPK2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Download mybench">
-<meta name="twitter:description" content="Free bench instruments for the NI myDAQ. macOS, Windows and Linux.">
+<meta name="twitter:description" content="Free bench instruments for the NI myDAQ, and a power profiler for the Nordic PPK2. macOS, Windows and Linux.">
 <meta name="twitter:image" content="https://mybench.spunwave.com/assets/img/app-og-image.png">
 <link rel="icon" href="../assets/img/app-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/app-favicon-32.png" sizes="32x32" type="image/png">
@@ -30,9 +30,10 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/site.css">
 <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("mb-theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t)}catch(e){}try{var u=new URLSearchParams(location.search),q=u.get("theme");if(q==="dark"||q==="light")d.setAttribute("data-theme",q);if(u.get("embed")==="deck")d.setAttribute("data-embed","deck")}catch(e){}var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;d.classList.add(r?"reduce":"motion")})(document.documentElement)</script>
+<script>(function(d){var h=location.hash,u=navigator.userAgent;d.setAttribute("data-os",/^#(macos|h-mac)$/.test(h)?"mac":/^#(windows|h-win|ni-software)$/.test(h)?"win":/^#(linux|h-linux|udev)$/.test(h)?"linux":/Mac|iPhone|iPad/.test(u)?"mac":/Linux|X11/.test(u)&&!/Android|CrOS/.test(u)?"linux":"win")})(document.documentElement)</script>
 <script src="../config.js" defer></script>
 <script src="../assets/site.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mybench", "alternateName": ["mybench for NI myDAQ", "myDAQ software for macOS"], "description": "Free, open-source bench instruments for the NI myDAQ: oscilloscope, waveform generator, Bode and spectrum analyzers, multimeter, digital I/O, counter and data logger. Runs on macOS, Windows and Linux without NI software.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Data acquisition", "operatingSystem": "macOS, Windows, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://mybench.spunwave.com/", "downloadUrl": "https://mybench.spunwave.com/download/", "codeRepository": "https://github.com/spunwave/mybench", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://mybench.spunwave.com/assets/img/app-og-image.png", "author": {"@type": "Organization", "name": "spunwave", "url": "https://spunwave.com"}, "publisher": {"@type": "Organization", "name": "spunwave", "url": "https://spunwave.com"}, "keywords": "NI myDAQ, myDAQ macOS, myDAQ Mac, ELVISmx alternative, oscilloscope, Bode plot, TU/e HomeLab"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mybench", "alternateName": ["mybench for NI myDAQ", "myDAQ software for macOS", "mybench for Nordic PPK2"], "description": "Free, open-source bench instruments for the NI myDAQ: oscilloscope, waveform generator, Bode and spectrum analyzers, multimeter, digital I/O, counter and data logger. Also a power profiler for the Nordic Power Profiler Kit II (PPK2). Runs on macOS, Windows and Linux without NI software.", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Data acquisition", "operatingSystem": "macOS, Windows, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://mybench.spunwave.com/", "downloadUrl": "https://mybench.spunwave.com/download/", "codeRepository": "https://github.com/spunwave/mybench", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://mybench.spunwave.com/assets/img/app-og-image.png", "author": {"@type": "Organization", "name": "spunwave", "url": "https://spunwave.com"}, "publisher": {"@type": "Organization", "name": "spunwave", "url": "https://spunwave.com"}, "keywords": "NI myDAQ, myDAQ macOS, myDAQ Mac, ELVISmx alternative, oscilloscope, Bode plot, TU/e HomeLab, Nordic PPK2, Power Profiler Kit II"}</script>
 </head>
 <body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,65 +54,165 @@
 
 <main id="main">
   <div class="wrap">
-    <section class="page-hero" aria-labelledby="dl-title">
-      <p class="kicker"><span class="swatch" aria-hidden="true"></span><span data-release="version">0.1.0-beta.6</span> · <span class="pill pill-beta">Beta</span></p>
+    <section class="page-hero dl-hero" aria-labelledby="dl-title">
       <h1 id="dl-title">Download mybench</h1>
-      <p class="lede">Free for macOS, Windows and Linux. No NI software needed.</p>
-      <div class="dl-main">
-        <a class="btn btn-primary" href="#systems" data-dl>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-          <span data-dl-label>Choose your system below</span>
-        </a>
-        <span class="file" data-dl-file></span>
-        <a href="https://spunwave.com/downloads/mybench-full/latest/" data-release="notes">All files</a>
-      </div>
-      <p class="other-os" data-other-os hidden>mybench runs on macOS, Windows and Linux. Pick your computer’s system below.</p>
-      <noscript><p class="footnote">All files, with their SHA-256 checksums, are in <a href="https://spunwave.com/downloads/mybench-full/latest/">spunwave.com/downloads</a>.</p></noscript>
+      <p class="version"><span data-release="version">0.1.0-beta.6</span> <span class="pill pill-beta">Beta</span> <a href="https://spunwave.com/downloads/mybench-full/latest/" data-release="notes">All files and checksums</a></p>
+      <p class="to-laptop" data-share-box hidden><a class="btn btn-quiet" href="./" data-share="download/">Send to my laptop</a></p>
     </section>
 
-    <div id="systems" class="systems-dl">
-      <section class="sys" id="macos" data-os-card="mac" aria-labelledby="h-mac">
-        <div class="sys-head"><h2 id="h-mac">macOS</h2><span class="you" hidden>Your system</span></div>
-        <p class="sys-note">Not notarized yet: open it once, then System Settings → Privacy &amp; Security → Open&nbsp;Anyway. <a href="../install/#macos">Install steps</a></p>
-        <ul class="pkgs">
-          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-macos-universal.dmg" data-pkg="mac"><span class="pkg-name">Disk image (.dmg)</span><span class="pkg-req">macOS 14+ · Apple Silicon &amp; Intel</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-        </ul>
-      </section>
-      <section class="sys" id="windows" data-os-card="win" aria-labelledby="h-win">
-        <div class="sys-head"><h2 id="h-win">Windows</h2><span class="status beta">Beta</span><span class="you" hidden>Your system</span></div>
-        <p class="sys-note">No Zadig, no driver setup. Works alongside NI ELVISmx: mybench borrows the myDAQ while it runs and gives it back when it closes. <a href="../install/#windows">Install steps</a></p>
-        <ul class="pkgs">
-          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-windows-x64.exe" data-pkg="win"><span class="pkg-name">Installer (.exe)</span><span class="pkg-req">Windows 10 / 11 · x64</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-        </ul>
-      </section>
-      <section class="sys" id="linux" data-os-card="linux" aria-labelledby="h-linux">
-        <div class="sys-head"><h2 id="h-linux">Linux</h2><span class="you" hidden>Your system</span></div>
-        <p class="sys-note">Make it executable and run it. Add the udev rule once for USB access. <a href="../install/#linux">Install steps</a></p>
-        <ul class="pkgs">
-          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-linux-x86_64.AppImage" data-pkg="appimage"><span class="pkg-name">AppImage</span><span class="pkg-req">x86-64 · glibc 2.35+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-          <li><a class="pkg" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-linux-aarch64.AppImage" data-pkg="appimageArm"><span class="pkg-name">AppImage (ARM64)</span><span class="pkg-req">ARM64 · glibc 2.38+</span><span class="fname"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a></li>
-        </ul>
-      </section>
-    </div>
+    <nav class="os-tabs" id="systems" aria-label="System">
+      <a href="#macos" id="tab-mac" data-os-tab="mac">macOS</a>
+      <a href="#windows" id="tab-win" data-os-tab="win">Windows</a>
+      <a href="#linux" id="tab-linux" data-os-tab="linux">Linux</a>
+    </nav>
 
-    <section class="components" aria-labelledby="h-comp">
-      <div class="sys-head"><h2 id="h-comp">Building from source?</h2></div>
-      <p class="sys-note">The app above already contains all of this. To build mybench or your own program on libmybench, the parts are also here on their own. Each plugin says which libmybench it needs (PLUGIN.txt). <a href="https://spunwave.com/downloads/">All files and checksums</a></p>
+    <section class="os-panel" id="macos" data-os-panel="mac" aria-labelledby="h-mac">
+      <h2 id="h-mac">macOS</h2>
+      <ol class="flow">
+        <li>
+          <h3>Download</h3>
+          <div>
+            <div class="get">
+              <a class="btn btn-primary" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-macos-universal.dmg" data-pkg="mac" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download for macOS</span></a>
+              <p><span class="fname">mybench-full-macos-universal.dmg</span>macOS 14 or newer, Apple Silicon and Intel</p>
+            </div>
+            <span class="status ok">Tested with a myDAQ</span>
+          </div>
+        </li>
+        <li>
+          <h3>Install</h3>
+          <div>
+            <p>Open the .dmg and drag <strong>mybench</strong> to Applications.</p>
+            <p>macOS blocks the first launch because the app is not notarized yet. Try to open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. On macOS 14, Control-click the app and choose <strong>Open</strong>.</p>
+            <details><summary>Unblock it in Terminal</summary>
+              <pre><code>xattr -dr com.apple.quarantine /Applications/mybench.app</code></pre></details>
+          </div>
+        </li>
+        <li>
+          <h3>Plug in</h3>
+          <div>
+            <p>Plug in the myDAQ and open mybench. No driver, no permission prompt.</p>
+            <p><a class="nw" href="#not-found">myDAQ not found?</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="os-panel" id="windows" data-os-panel="win" aria-labelledby="h-win">
+      <h2 id="h-win">Windows</h2>
+      <ol class="flow">
+        <li>
+          <h3>Download</h3>
+          <div>
+            <div class="get">
+              <a class="btn btn-primary" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-windows-x64.exe" data-pkg="win" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download for Windows</span></a>
+              <p><span class="fname">mybench-full-windows-x64.exe</span>Windows 10 or 11, x64</p>
+            </div>
+            <span class="status beta">Beta, tested with a myDAQ in virtual machines</span>
+          </div>
+        </li>
+        <li>
+          <h3>Install</h3>
+          <div>
+            <p>Run the installer. If SmartScreen warns about an unknown publisher, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+          </div>
+        </li>
+        <li>
+          <h3>Plug in</h3>
+          <div>
+            <p>Plug in the myDAQ and start mybench. No Zadig, no Device Manager, no reboot.</p>
+            <details id="ni-software"><summary>With NI ELVISmx, NI MAX or LabVIEW installed</summary>
+              <p>mybench works alongside NI’s software. The installer adds a small service, <strong>mybench USB access</strong>. While mybench runs, it borrows the myDAQ through Windows’ own WinUSB driver. When mybench closes, the myDAQ goes back to NI’s driver, and NI MAX, ELVISmx and LabVIEW can use it again.</p>
+              <p>If an NI program is using the myDAQ, mybench waits until it closes. To take the myDAQ at once, click <strong>Use in mybench</strong>.</p></details>
+            <p><a class="nw" href="#not-found">myDAQ not found?</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="os-panel" id="linux" data-os-panel="linux" aria-labelledby="h-linux">
+      <h2 id="h-linux">Linux</h2>
+      <ol class="flow">
+        <li>
+          <h3>Download</h3>
+          <div>
+            <div class="get">
+              <a class="btn btn-primary" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-linux-x86_64.AppImage" data-pkg="appimage" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Download for Linux</span></a>
+              <p><span class="fname">mybench-full-linux-x86_64.AppImage</span>x86-64, glibc 2.35 or newer</p>
+            </div>
+            <div class="get">
+              <a class="btn btn-quiet" href="https://spunwave.com/downloads/mybench-full/latest/mybench-full-linux-aarch64.AppImage" data-pkg="appimageArm" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Linux on ARM64</span></a>
+              <p><span class="fname">mybench-full-linux-aarch64.AppImage</span>ARM64, glibc 2.38 or newer</p>
+            </div>
+            <span class="status ok">App tested with a myDAQ, the AppImage not yet</span>
+          </div>
+        </li>
+        <li>
+          <h3>Install</h3>
+          <div>
+            <p>Make the AppImage executable and run it:</p>
+            <pre><code>chmod +x mybench-full-linux-x86_64.AppImage
+./mybench-full-linux-x86_64.AppImage</code></pre>
+            <p class="small">On ARM64 the file is <code>mybench-full-linux-aarch64.AppImage</code>.</p>
+          </div>
+        </li>
+        <li id="udev">
+          <h3>Plug in</h3>
+          <div>
+            <p>Add the udev rule for the myDAQ, once:</p>
+            <pre><code>echo 'SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="3923", ATTR{idProduct}=="755b", MODE="0660", GROUP="plugdev", TAG+="uaccess"' \
+  | sudo tee /etc/udev/rules.d/60-mybench-mydaq.rules
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger</code></pre>
+            <p>Then plug in the myDAQ. If it was already plugged in, re-plug it.</p>
+            <p class="small">Without systemd-logind, also add yourself to <code>plugdev</code> and log in again. Fedora has no <code>plugdev</code> group and doesn’t need one.</p>
+            <p><a class="nw" href="#not-found">myDAQ not found?</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" id="not-found" aria-labelledby="h-nf">
+      <h2 id="h-nf">myDAQ not found?</h2>
+      <div>
+        <p>mybench shows it as <strong>Not available</strong>, with one of these reasons:</p>
+        <dl class="causes">
+          <dt>With NI software</dt><dd>Windows: an NI program is using the myDAQ. Close it, or click <strong>Use in mybench</strong>.</dd>
+          <dt>Needs setup</dt><dd>Windows: the mybench USB service is not running. Reinstall mybench, or click <strong>Set Up myDAQ</strong>.</dd>
+          <dt>No permission</dt><dd>Linux: <a href="#udev">add the udev rule</a>.</dd>
+          <dt>In use</dt><dd>Another program has the myDAQ open. Close it, then click <strong>Rescan</strong>.</dd>
+          <dt>Open failed</dt><dd>Just plugged in, or a problem with a hub or cable. mybench retries. If the message stays, re-plug the myDAQ.</dd>
+        </dl>
+        <h3 id="firmware">Older firmware</h3>
+        <p>The myDAQ needs a current NI firmware. One that was used once with a recent NI ELVISmx or NI-DAQmx has it. With an older firmware the multimeter and digital I/O work, but analog input and output don’t until the myDAQ has been connected once to a computer with NI’s software. mybench never writes to the device.</p>
+        <h3>No myDAQ</h3>
+        <p>mybench opens a simulated one, with a test circuit wired to it. Every myDAQ instrument works.</p>
+      </div>
+    </section>
+
+    <section class="block" id="ppk2" aria-labelledby="h-ppk2">
+      <div class="block-head"><h2 id="h-ppk2">Nordic PPK2</h2><span class="status beta">Early</span></div>
+      <div>
+        <p>On Linux, give your user access to serial ports, then log in again:</p>
+        <pre><code>sudo usermod -aG dialout $USER</code></pre>
+        <p class="small">On Arch the group is <code>uucp</code>.</p>
+        <p>Close Nordic’s Power Profiler app: only one program at a time can use the PPK2. Plug in the PPK2, choose it in the <strong>Device</strong> menu and open <strong>Power</strong>.</p>
+        <p>mybench installs no driver for the PPK2. It has been tested with a real one on Linux only, as a source meter, with a development build. A simulated PPK2 is built in.</p>
+      </div>
+    </section>
+
+    <section class="block" id="source" aria-labelledby="h-comp">
+      <h2 id="h-comp">Source and parts</h2>
+      <div>
+        <p>mybench is free software under the GPL-3.0. <a href="https://github.com/spunwave/mybench" data-repo="">Code on GitHub</a></p>
+        <p>The app contains the three parts below. To build mybench or your own program on libmybench, download them separately. PLUGIN.txt in each plugin says which libmybench it needs. <a href="https://spunwave.com/downloads/">All versions and checksums</a></p>
       <ul class="comps">
         <li><span class="comp-name">libmybench</span><span class="comp-desc">The open device library: shared library, headers, CMake package, lmb-tool. MPL-2.0.</span><span class="comp-links"><a href="https://spunwave.com/downloads/libmybench/latest/libmybench-macos-universal.tar.gz" data-pkg="libmybench-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/libmybench/latest/libmybench-linux-x86_64.tar.gz" data-pkg="libmybench-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/libmybench/latest/libmybench-linux-aarch64.tar.gz" data-pkg="libmybench-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/libmybench/latest/libmybench-windows-x64.tar.gz" data-pkg="libmybench-windows-x64" download>Windows</a></span></li>
         <li><span class="comp-name">PPK2 plugin</span><span class="comp-desc">Nordic Power Profiler Kit II, with its simulator. MPL-2.0.</span><span class="comp-links"><a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-macos-universal.tar.gz" data-pkg="ppk2-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-linux-x86_64.tar.gz" data-pkg="ppk2-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-linux-aarch64.tar.gz" data-pkg="ppk2-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/plugins/ppk2/latest/ppk2-windows-x64.tar.gz" data-pkg="ppk2-windows-x64" download>Windows</a></span></li>
-        <li><span class="comp-name">myDAQ plugin (mybench-ni)</span><span class="comp-desc">The NI myDAQ driver. Binary only, free of charge, under its own licence.</span><span class="comp-links"><a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-macos-universal.tar.gz" data-pkg="mybench-ni-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-linux-x86_64.tar.gz" data-pkg="mybench-ni-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-linux-aarch64.tar.gz" data-pkg="mybench-ni-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-windows-x64.tar.gz" data-pkg="mybench-ni-windows-x64" download>Windows</a></span></li>
+        <li><span class="comp-name">myDAQ plugin <span class="nw">(mybench-ni)</span></span><span class="comp-desc">The NI myDAQ driver. Binary only, free of charge, under its own licence.</span><span class="comp-links"><a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-macos-universal.tar.gz" data-pkg="mybench-ni-macos-universal" download>macOS</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-linux-x86_64.tar.gz" data-pkg="mybench-ni-linux-x86_64" download>Linux x86-64</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-linux-aarch64.tar.gz" data-pkg="mybench-ni-linux-aarch64" download>Linux ARM64</a> <a href="https://spunwave.com/downloads/plugins/mybench-ni/latest/mybench-ni-windows-x64.tar.gz" data-pkg="mybench-ni-windows-x64" download>Windows</a></span></li>
       </ul>
-    </section>
-
-    <section class="notes" aria-label="Good to know">
-      <div data-reveal><h3>No myDAQ?</h3><p>mybench opens a simulated one, with a test circuit wired to it. Every instrument works.</p></div>
-      <div data-reveal style="--d:.06s"><h3>Firmware</h3><p>The myDAQ needs a current NI firmware. One that was used once with a recent NI ELVISmx or NI-DAQmx has it. mybench never writes to the device.</p></div>
-      <div data-reveal><h3>Beta</h3><p>Tested with a real myDAQ on macOS, on Linux (the app, not yet the packages) and on Windows in virtual machines. A few students are testing it. <a href="https://github.com/spunwave/mybench/issues" data-repo="/issues">Report what breaks.</a></p></div>
-      <div data-reveal style="--d:.06s"><h3>Source</h3><p>mybench is free software under the GPL-3.0. <a href="https://github.com/spunwave/mybench" data-repo="">Code on GitHub.</a></p></div>
+      </div>
     </section>
   </div>
-  <div aria-hidden="true" style="height: clamp(48px, 8vw, 112px)"></div>
 </main>
 
 <footer class="site-footer">
@@ -121,7 +222,6 @@
     <nav aria-label="Footer">
       <ul>
         <li><a href="./">Download</a></li>
-        <li><a href="../install/">Install</a></li>
         <li><a href="../web/">mybench Web</a></li>
         <li><a href="https://github.com/spunwave/mybench" data-repo="">GitHub</a></li>
         <li><a href="https://github.com/spunwave/mybench/issues" data-repo="/issues">Report a bug</a></li>
@@ -129,7 +229,7 @@
         <li><a href="https://spunwave.com/privacy/">Privacy</a></li>
       </ul>
     </nav>
-    <p class="legal">mybench is a spunwave project and free software under the GPL-3.0. It is not affiliated with or endorsed by NI (Emerson). “NI”, “myDAQ” and “ELVIS” are trademarks of their owners and are used only to describe compatibility. © 2026 spunwave.</p>
+    <p class="legal">mybench is a spunwave project and free software under the GPL-3.0. It is not affiliated with or endorsed by NI (Emerson) or Nordic Semiconductor. “NI”, “myDAQ”, “ELVIS” and “Nordic Semiconductor” are trademarks of their owners and are used only to describe compatibility. © 2026 spunwave.</p>
   </div>
 </footer>
 <script src="https://stats.spunwave.com/s.js" defer></script>

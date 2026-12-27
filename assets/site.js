@@ -53,17 +53,12 @@
   document.querySelectorAll("[data-dl]").forEach(function (a) {
     var label = a.querySelector("[data-dl-label]");
     if (OS_NAME[os] && C.primary) {
-      a.href = url(C.primary[os]);
-      a.setAttribute("download", "");
+      a.href = root + "download/?get#" + OS_NAME[os].toLowerCase();
       if (label) label.textContent = "Download for " + OS_NAME[os];
     } else {
       a.href = root + "download/";
       if (label) label.textContent = "Download";
     }
-  });
-  document.querySelectorAll("[data-dl-file]").forEach(function (el) {
-    var f = OS_NAME[os] && C.files[C.primary[os]];
-    if (f) el.textContent = f.file; else el.hidden = true;
   });
   document.querySelectorAll("[data-pkg]").forEach(function (a) {
     var key = a.getAttribute("data-pkg");
@@ -72,13 +67,59 @@
     var fn = a.querySelector(".fname");
     if (fn && C.files[key]) fn.textContent = C.files[key].file;
   });
-  document.querySelectorAll("[data-os-card]").forEach(function (card) {
-    if (card.getAttribute("data-os-card") === os) {
-      var you = card.querySelector(".you"); if (you) you.hidden = false;
-      card.parentNode.insertBefore(card, card.parentNode.firstElementChild);
+  var osTabs = [].slice.call(document.querySelectorAll("[data-os-tab]"));
+  if (osTabs.length) {
+    var showOS = function (key) {
+      doc.setAttribute("data-os", key);
+      osTabs.forEach(function (t) {
+        var on = t.getAttribute("data-os-tab") === key;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+      });
+    };
+    var followHash = function () {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (!el) return;
+      var panel = el.closest("[data-os-panel]");
+      if (panel) showOS(panel.getAttribute("data-os-panel"));
+      if (el.tagName === "DETAILS") el.open = true;
+      el.scrollIntoView();
+    };
+    osTabs[0].parentNode.setAttribute("role", "tablist");
+    osTabs.forEach(function (t, i) {
+      var panel = document.getElementById(t.hash.slice(1));
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", t.id);
+      function pick(tab) {
+        showOS(tab.getAttribute("data-os-tab"));
+        history.replaceState(null, "", tab.hash);
+        tab.focus({ preventScroll: true });
+      }
+      t.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); pick(t);
+      });
+      t.addEventListener("keydown", function (e) {
+        var n = osTabs.length;
+        var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : e.key === " " ? i : null;
+        if (j === null) return;
+        e.preventDefault(); pick(osTabs[(j + n) % n]);
+      });
+    });
+    showOS(doc.getAttribute("data-os") || "mac");
+    if (location.hash) followHash();
+    window.addEventListener("hashchange", followHash);
+    if (/[?&]get\b/.test(location.search)) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      var file = document.querySelector('[data-pkg="' + C.primary[doc.getAttribute("data-os")] + '"]'), started = false;
+      var start = function () { if (!started) file.click(); };
+      file.addEventListener("click", function () { started = true; });
+      window.addEventListener("load", function () { setTimeout(start, 500); });
+      setTimeout(start, 3000);
     }
-  });
-  if (!OS_NAME[os]) document.querySelectorAll("[data-other-os]").forEach(function (el) { el.hidden = false; });
+  }
 
   var canCopy = navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext;
   if (!OS_NAME[os] && (navigator.share || canCopy)) document.querySelectorAll("[data-share]").forEach(function (a) {
@@ -86,7 +127,7 @@
     b.type = "button"; b.className = a.className;
     var label = document.createElement("span"); label.setAttribute("aria-live", "polite");
     label.textContent = "Send to my laptop"; b.appendChild(label);
-    var link = (C.site || location.origin) + "/";
+    var link = (C.site || location.origin) + "/" + a.getAttribute("data-share");
     function copy() {
       if (!canCopy) return;
       navigator.clipboard.writeText(link).then(function () {
@@ -95,11 +136,23 @@
       }, function () {});
     }
     b.addEventListener("click", function () {
-      if (navigator.share) navigator.share({ title: "mybench", text: "Bench instruments for the NI myDAQ.", url: link })
+      if (navigator.share) navigator.share({ title: "mybench", text: "Bench instruments for the NI myDAQ and the Nordic PPK2.", url: link })
         .catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
       else copy();
     });
     a.parentNode.replaceChild(b, a);
+    var box = b.closest("[data-share-box]"); if (box) box.hidden = false;
+  });
+  if (canCopy) document.querySelectorAll("pre").forEach(function (pre) {
+    var code = pre.querySelector("code"), b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy"; b.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = "Copy"; }, 2000);
+      }, function () {});
+    });
+    pre.appendChild(b);
   });
   document.querySelectorAll("[data-release]").forEach(function (el) {
     var what = el.getAttribute("data-release");
